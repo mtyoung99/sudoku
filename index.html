@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sudoku</title>
-<meta name="claude:search" content="A Sudoku puzzle game built for phones. Players pick a difficulty, tap a cell and then a number to fill the 9×9 grid, with pencil notes, undo, hints, a timer and a mistake counter. A results screen tracks solved games, win rate, best and average times per level, streaks, a solve-time chart and game history. Clean puzzle-book look with a pencil-blue accent and a dark mode. Also known as number place, a logic number puzzle.">
+<meta name="claude:search" content="A Sudoku puzzle game built for phones. Players pick a difficulty, tap a cell and then a number to fill the 9×9 grid, with pencil notes, undo, coaching hints that explain the next step, a tutorial, sound effects and calm piano music, a timer and a mistake counter. A results screen tracks solved games, win rate, best and average times per level, streaks, a solve-time chart and game history. Clean puzzle-book look with a pencil-blue accent and a dark mode. Also known as number place, a logic number puzzle.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f131a" media="(prefers-color-scheme: dark)">
@@ -50,7 +50,7 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.5px
 .pause svg{width:20px;height:20px}
 </style>
 <header class="top"><h1>Sudoku</h1>
-<div class="acts"><button class="iconb" id="statsBtn" aria-label="Your results"><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16v-5"/><path d="M11 16V6"/><path d="M16 16v-8"/><path d="M21 16v-3"/></svg></button>
+<div class="acts"><button class="iconb" id="sndBtn" aria-label="Mute sound"></button><button class="iconb" id="statsBtn" aria-label="Your results"><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16v-5"/><path d="M11 16V6"/><path d="M16 16v-8"/><path d="M21 16v-3"/></svg></button>
 <button class="newb" id="newBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New<span class="lg">game</span></button></div></header>
 <div class="stats"><span>Level <b id="lvl">Medium</b></span><span>Mistakes <b id="mis">0</b></span>
 <span class="timer"><b id="time">0:00</b><button class="pause" id="pauseBtn" aria-label="Pause"><svg class="i" viewBox="0 0 24 24" id="pauseIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></span></div>
@@ -93,6 +93,17 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.5px
 .hint{font-size:13px;color:var(--mute);text-align:center;margin:2px 0 0}
 @media(min-width:480px){.k{height:72px;font-size:32px}}
 </style>
+<style>
+.cbar{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 10px 24px -14px rgb(20 30 50/.4);font-size:15px;line-height:1.45}
+.cbar[hidden]{display:none}
+.cbar b{color:var(--acc)}
+.cbar .row2{display:flex;gap:8px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+.cbar button{height:42px;padding:0 18px;border-radius:21px;background:var(--btn);font-weight:600}
+.cbar button.pri{background:var(--acc);color:var(--onacc)}
+.c.tu{background:light-dark(#fff0c4,#4a4120)}
+.c.tt{box-shadow:inset 0 0 0 3px var(--acc);background:light-dark(#ffe28a,#6b5a1e)}
+</style>
+<div class="cbar" id="cbar" hidden aria-live="polite"></div>
 <div class="tools">
 <button class="tool" id="undoBtn"><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button>
 <button class="tool" id="eraseBtn"><svg class="i" viewBox="0 0 24 24"><path d="m7 21-4.3-4.3a1 1 0 0 1 0-1.4l10-10a1 1 0 0 1 1.4 0l5.6 5.6a1 1 0 0 1 0 1.4L11 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>Erase</button>
@@ -100,7 +111,7 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.5px
 <button class="tool" id="hintBtn"><svg class="i" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Hint</button>
 </div>
 <div class="pad" id="pad"></div>
-<p class="hint">Tap a cell, then a number. Notes mode pencils in candidates. Your game saves as you play. Tap the chart button for your results.</p>
+<p class="hint">Stuck? Tap Hint and the coach explains the next step. Your game saves as you play.</p>
 
 <style>
 .modal{position:fixed;inset:0;display:grid;place-items:center;background:rgb(10 15 25/.5);padding:20px;z-index:10}
@@ -120,6 +131,8 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.5px
 <div class="modal" id="newModal" hidden><div class="sheet" id="newSheet">
 <h2>New game</h2><p>Pick a difficulty</p>
 <div class="levels" id="levels"></div>
+<div class="snd"><div class="sl">Sound effects</div><div class="chips2" id="sfxSet"></div><div class="sl">Background music</div><div class="chips2" id="musSet"></div><div class="vol"><span>Music volume</span><input type="range" id="musVol" min="0" max="1" step="0.05" aria-label="Music volume"></div></div>
+<button class="ghost" id="tutBtn">How to play</button>
 <button class="ghost" id="restartBtn">Restart this puzzle</button>
 <button class="ghost" id="cancelBtn">Cancel</button>
 </div></div>
@@ -128,6 +141,27 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.5px
 <div class="res"><div><b id="wT">0:00</b><span>Time</span></div><div><b id="wM">0</b><span>Mistakes</span></div><div><b id="wH">0</b><span>Hints</span></div></div>
 <p class="wnote" id="winNote"></p>
 <div class="levels"><button class="primary" id="againBtn">Play again</button><button id="winStatsBtn" style="justify-content:center">See your results</button></div>
+</div></div>
+<style>
+.snd{text-align:left;margin-top:14px}.sl{font-size:14px;font-weight:600;margin:10px 0 6px}
+.chips2{display:flex;gap:6px}.chips2 button{height:40px;padding:0 18px;border-radius:20px;background:var(--btn);font-weight:500}
+.chips2 button[aria-pressed=true]{background:var(--acc);color:var(--onacc)}
+.vol{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:14px}.vol input{flex:1;accent-color:var(--acc);height:32px}
+.tart{min-height:170px;border-radius:16px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;margin:12px 0 6px}
+.mg{display:grid;grid-template-columns:repeat(var(--n),34px);border:2px solid var(--thick);border-radius:6px;overflow:hidden;background:var(--card)}
+.mg i{width:34px;height:34px;display:grid;place-items:center;font-style:normal;font-size:18px;font-weight:600;border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink)}
+.mg i.u{color:var(--acc)}.mg i.s{background:var(--sel)}.mg i.q{background:light-dark(#ffe28a,#6b5a1e);color:var(--acc)}
+.mg i.nt{font-size:9px;font-weight:500;color:var(--mute);line-height:1.05;text-align:center;white-space:pre}
+.tlab{font-size:13px;color:var(--mute)}
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}
+.tnav{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tnav button{height:48px;border-radius:14px;font-weight:600;background:var(--btn)}.tnav .b2{background:var(--acc);color:var(--onacc)}
+</style>
+<div class="modal" id="tut" hidden><div class="sheet" role="dialog" aria-labelledby="tTitle">
+<p style="font-size:13px;font-weight:600">HOW TO PLAY</p>
+<div class="tart" id="tArt"></div>
+<h2 id="tTitle" style="font-size:22px"></h2><p id="tText" style="min-height:66px"></p>
+<div class="dots" id="tDots"></div>
+<div class="tnav"><button id="tBack">Close</button><button class="b2" id="tNext">Next</button></div>
 </div></div>
 </main>
 <script>{const fit=()=>{const h=document.querySelector('.top');if(!h)return;h.classList.remove('tight');const need=[...h.children].reduce((a,c)=>a+c.scrollWidth,0)+12;if(need>h.clientWidth)h.classList.add('tight')};addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);fit()}</script>
@@ -196,6 +230,88 @@ textarea.csv{width:100%;height:120px;font:13px/1.4 ui-monospace,monospace;border
 <script>
 {
 const $=id=>document.getElementById(id);
+let SO={sfx:true,music:true,vol:.5,mute:false};try{Object.assign(SO,JSON.parse(localStorage.getItem('sudoku-sound-v1'))||{})}catch(e){}
+const saveSO=()=>{try{localStorage.setItem('sudoku-sound-v1',JSON.stringify(SO))}catch(e){}};
+const SND_STYLE='calm';
+/* ---------- sound: synthesized with Web Audio, no files. Needs a global SO = {sfx,music,vol,mute} and saveSO() ---------- */
+const SND=((STYLE)=>{
+  let ac=null,master,sfx,mus,noiseBuf,timer=null,nextT=0,step=0,walk=4;
+  const m2f=m=>440*Math.pow(2,(m-69)/12);
+  const fxOn=()=>ac&&!SO.mute&&SO.sfx!==false;
+  function init(){
+    if(ac){if(ac.state==='suspended'&&!document.hidden)ac.resume().catch(()=>{});return}
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    try{ac=new AC()}catch(e){return}
+    master=ac.createGain();master.gain.value=.9;
+    const lim=ac.createDynamicsCompressor();lim.threshold.value=-10;lim.ratio.value=12;lim.attack.value=.003;lim.release.value=.2;
+    master.connect(lim);lim.connect(ac.destination);
+    sfx=ac.createGain();sfx.gain.value=.8;sfx.connect(master);
+    const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3400;lp.connect(master);
+    mus=ac.createGain();mus.gain.value=0;mus.connect(lp);
+    noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    music();
+  }
+  function tone(f,t,dur,type,vol,dest,att=.005,f2){
+    const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+Math.min(dur,.08));
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(dest||sfx);o.start(t);o.stop(t+dur+.05);
+  }
+  function noise(t,dur,f,q,vol,dest,type='bandpass',f2){
+    const n=ac.createBufferSource(),bq=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noiseBuf;bq.type=type;bq.frequency.setValueAtTime(f,t);if(f2)bq.frequency.exponentialRampToValueAtTime(f2,t+dur);bq.Q.value=q;
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(bq);bq.connect(g);g.connect(dest||sfx);n.start(t,Math.random()*.5);n.stop(t+dur+.02);
+  }
+  const bell=(f,t,v=.2)=>{tone(f,t,.9,'sine',v,sfx,.004);tone(f*2.01,t,.35,'sine',v*.25,sfx,.004)};
+  const piano=(f,t,v,dest,len=2.2)=>{tone(f,t,len,'triangle',v,dest,.006);tone(f*2,t,len*.5,'sine',v*.3,dest,.006);tone(f*3.01,t,len*.25,'sine',v*.08,dest,.006)};
+  const pluck=(f,t,v,dest)=>{tone(f*1.012,t,.9,'triangle',v,dest,.003,f);tone(f*2,t,.4,'sine',v*.35,dest,.003);noise(t,.025,f*3,4,v*.5,dest)};
+  const PENT=[523.25,587.33,659.25,783.99,880,1046.5,1174.66];
+  const now=()=>ac.currentTime;
+  const api={
+    init,
+    tick(){if(!fxOn())return;tone(1250,now(),.05,'sine',.08)},
+    /* sudoku */
+    place(n){if(!fxOn())return;const t=now();noise(t,.03,2600,1.5,.18);pluck(m2f([0,60,62,64,67,69,72,74,76,79][n]||67),t,.11,sfx)},
+    pencil(){if(!fxOn())return;const t=now();noise(t,.035,5200,3,.12)},
+    erase(){if(!fxOn())return;noise(now(),.16,1800,1,.14,sfx,'bandpass',700)},
+    wrong(){if(!fxOn())return;const t=now();tone(196,t,.22,'triangle',.14,sfx,.005,165);tone(207,t,.22,'triangle',.08,sfx,.005,174)},
+    unit(k){if(!fxOn())return;const t=now();for(let i=0;i<Math.min(3,k)+2;i++)bell(PENT[i+1],t+i*.07,.15)},
+    /* mahjong */
+    tile(){if(!fxOn())return;const t=now();noise(t,.04,2000+Math.random()*500,1.6,.45);tone(220+Math.random()*30,t,.07,'sine',.25)},
+    match(){if(!fxOn())return;const t=now();noise(t,.04,2300,1.6,.45);noise(t+.07,.04,2600,1.6,.45);bell(1046.5,t+.12,.12);bell(1318.5,t+.2,.1)},
+    blocked(){if(!fxOn())return;tone(120,now(),.12,'sine',.25,sfx,.004,90)},
+    shuffle(){if(!fxOn())return;const t=now();for(let i=0;i<6;i++)noise(t+i*.05,.05,1800+Math.random()*900,1.5,.22)},
+    hint(){if(!fxOn())return;const t=now();bell(880,t,.14);bell(1174.66,t+.1,.12)},
+    /* shared */
+    good(){if(!fxOn())return;const t=now();[659.25,783.99,1046.5].forEach((f,i)=>bell(f,t+i*.07,.17))},
+    win(){if(!fxOn())return;const t=now();[523.25,659.25,783.99,1046.5].forEach((f,i)=>bell(f,t+i*.12,.22));[523.25,659.25,783.99].forEach(f=>tone(f,t+.55,1.4,'triangle',.08,sfx,.05))},
+    music
+  };
+  /* music styles */
+  const CALM=[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]],CALMB=[41,40,38,36],CMEL=[72,74,76,79,81,84];
+  const PEN=[50,53,55,57,60,62,65,67,69,72,74,77];
+  function stepAt(s,t,beat){
+    const pos=s%8,bar=Math.floor(s/8)%4;
+    if(STYLE==='calm'){
+      const ch=CALM[bar];
+      if(pos===0)piano(m2f(CALMB[bar]),t,.06,mus,3.5);
+      if(pos%2===0)piano(m2f(ch[(pos/2)%4]+12),t,.035,mus,2.4);
+      if((pos===3||pos===7)&&Math.random()<.35)piano(m2f(CMEL[(Math.random()*CMEL.length)|0]),t,.03,mus,2.8);
+    }else{ /* pentatonic plucked strings over a drone */
+      if(pos===0&&bar%2===0){tone(m2f(38),t,beat*8.5,'sine',.07,mus,1.2);tone(m2f(45),t,beat*8.5,'sine',.035,mus,1.4)}
+      if(Math.random()<(pos%2===0?.75:.35)){walk=Math.max(0,Math.min(PEN.length-1,walk+[-2,-1,-1,1,1,2][(Math.random()*6)|0]));pluck(m2f(PEN[walk]),t,.07,mus);if(Math.random()<.12)pluck(m2f(PEN[Math.min(PEN.length-1,walk+2)]),t+beat*.18,.045,mus)}
+      if(pos===6&&Math.random()<.5)noise(t,.05,1300,6,.05,mus);
+    }
+  }
+  function music(){
+    if(!ac)return;const want=!SO.mute&&SO.music!==false,t=ac.currentTime,vol=.6*(SO.vol==null?.5:SO.vol);
+    mus.gain.cancelScheduledValues(t);mus.gain.setValueAtTime(mus.gain.value,t);mus.gain.linearRampToValueAtTime(want?vol:0,t+.6);
+    if(want&&!timer){const beat=60/(STYLE==='calm'?66:80);nextT=ac.currentTime+.1;timer=setInterval(()=>{if(!ac)return;while(nextT<ac.currentTime+.35){stepAt(step++,nextT,beat);nextT+=beat/2}},120)}
+    if(!want&&timer){clearInterval(timer);timer=null}
+  }
+  document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend().catch(()=>{});else if(!SO.mute)ac.resume().catch(()=>{})});
+  document.addEventListener('pointerdown',()=>init(),true);
+  return api;
+})(SND_STYLE);
+
 const LV={easy:{name:'Easy',clues:40,d:'Relaxed'},medium:{name:'Medium',clues:33,d:'Some thinking'},hard:{name:'Hard',clues:28,d:'Plan ahead'},expert:{name:'Expert',clues:24,d:'Notes required'}};
 const KEY='sudoku-phone-v1';
 const R=i=>(i/9)|0,C=i=>i%9,B=i=>((i/27)|0)*3+((i%9)/3|0);
@@ -261,35 +377,73 @@ function clearPeerNotes(i,d){for(const j of PEERS[i])S.notes[j]&=~(1<<d)}
 
 function input(d){
   if(S.done||paused||sel<0||locked(sel))return;
-  if(notesMode){if(S.val[sel])return;push();S.notes[sel]^=1<<d}
+  if(coach)closeCoach();
+  if(notesMode){if(S.val[sel])return;push();S.notes[sel]^=1<<d;SND.pencil()}
   else{
     if(S.val[sel]===d)return;
     push();S.val[sel]=d;S.notes[sel]=0;
-    if(d!==S.sol[sel])S.mis++;else clearPeerNotes(sel,d);
+    if(d!==S.sol[sel]){S.mis++;SND.wrong()}else{clearPeerNotes(sel,d);SND.place(d);unitsDone(sel)}
   }
   after();
 }
 function erase(){
   if(S.done||paused||sel<0||locked(sel))return;
   if(!S.val[sel]&&!S.notes[sel])return;
-  push();S.val[sel]=0;S.notes[sel]=0;after();
+  push();S.val[sel]=0;S.notes[sel]=0;SND.erase();after();
 }
 function undo(){
   if(S.done||paused||!hist.length)return;
-  const h=hist.pop();S.val=h.v;S.notes=h.n;after();
+  const h=hist.pop();S.val=h.v;S.notes=h.n;SND.tick();after();
 }
+const ROWS=[...Array(9)].map((_,r)=>[...Array(9)].map((_,c)=>r*9+c)),COLS=[...Array(9)].map((_,c)=>[...Array(9)].map((_,r)=>r*9+c)),BOXES=[...Array(9)].map((_,b)=>[...Array(9)].map((_,k)=>(((b/3)|0)*3+((k/3)|0))*9+(b%3)*3+k%3));
+const good=i=>S.val[i]&&S.val[i]===S.sol[i];
+function cands(i){let used=0;for(const j of PEERS[i])if(good(j))used|=1<<S.val[j];return ~used&0x3FE}
+const bitsOf=m=>{const o=[];for(let d=1;d<=9;d++)if(m>>d&1)o.push(d);return o};
+function findStep(){
+  const wrong=[...Array(81).keys()].filter(i=>S.val[i]&&!good(i));
+  if(wrong.length)return{kind:'wrong',i:wrong[0]};
+  const units=[...BOXES.map((u,k)=>['box',k,u]),...ROWS.map((u,k)=>['row',k,u]),...COLS.map((u,k)=>['column',k,u])];
+  for(const[name,k,u]of units)for(let n=1;n<=9;n++){
+    if(u.some(i=>good(i)&&S.val[i]===n))continue;
+    const spots=u.filter(i=>!good(i)&&(cands(i)>>n&1));
+    if(spots.length===1&&S.sol[spots[0]]===n)return{kind:'hidden',i:spots[0],n,name,k,unit:u};
+  }
+  for(let i=0;i<81;i++){if(good(i))continue;const c=bitsOf(cands(i));if(c.length===1&&S.sol[i]===c[0])return{kind:'naked',i,n:c[0],unit:PEERS[i]}}
+  const open=[...Array(81).keys()].filter(i=>!good(i));if(!open.length)return null;
+  return{kind:'none',i:open[(Math.random()*open.length)|0]};
+}
+let coach=null;
 function hint(){
   if(S.done||paused)return;
-  let t=sel;
-  if(t<0||S.val[t]===S.sol[t]){
-    const open=[];for(let i=0;i<81;i++)if(S.val[i]!==S.sol[i])open.push(i);
-    if(!open.length)return;t=open[(Math.random()*open.length)|0];
-  }
-  push();S.val[t]=S.sol[t];S.notes[t]=0;clearPeerNotes(t,S.sol[t]);S.hints++;sel=t;after();
+  const st=findStep();if(!st)return;
+  S.hints++;SND.tick();coach=st;sel=st.i;
+  const pos=`row ${R(st.i)+1}, column ${C(st.i)+1}`;let txt='';
+  if(st.kind==='wrong')txt=`The red number at ${pos} is a mistake. Erase it first, then look again.`;
+  else if(st.kind==='hidden'){
+    const where=st.name==='box'?'the highlighted box':`${st.name} ${st.k+1} (highlighted)`;
+    txt=`Look at ${where}. It still needs ${st.n===8?"an":"a"} <b>${st.n}</b>, and the outlined square is the only place it can go: every other empty square there already has ${st.n===8?"an":"a"} ${st.n} in its row, column or box.`;
+  }else if(st.kind==='naked'){
+    const seen=bitsOf(~cands(st.i)&0x3FE);
+    txt=`The outlined square can only be <b>${st.n}</b>. Its row, column and box already contain ${seen.join(', ')}, so ${st.n} is the only number left.`;
+  }else txt=`There's no single-step move right now. Try Notes: pencil in the numbers that could fit a few squares, and look for a square with just one.`;
+  const fill=st.kind==='wrong'?'Erase it':st.kind==='none'?'Fill a square for me':'Fill it in';
+  $('cbar').innerHTML=`<div>${txt}</div><div class="row2"><button id="cbOk">I'll do it</button><button class="pri" id="cbFill">${fill}</button></div>`;
+  $('cbar').hidden=false;save();render();
 }
+function closeCoach(){coach=null;$('cbar').hidden=true;render()}
+$('cbar').addEventListener('click',e=>{
+  if(e.target.id==='cbOk'){closeCoach();return}
+  if(e.target.id==='cbFill'&&coach){
+    const t=coach.i;push();
+    if(coach.kind==='wrong'){S.val[t]=0;S.notes[t]=0;SND.erase()}
+    else{S.val[t]=S.sol[t];S.notes[t]=0;clearPeerNotes(t,S.sol[t]);SND.place(S.sol[t]);unitsDone(t)}
+    sel=t;coach=null;$('cbar').hidden=true;after();
+  }
+});
+function unitsDone(i){const k=[ROWS[R(i)],COLS[C(i)],BOXES[B(i)]].filter(u=>u.every(good)).length;if(k)setTimeout(()=>SND.unit(k),120)}
 function after(){
   if(!S.done&&S.val.every((v,i)=>v===S.sol[i])){
-    S.done=true;record('won');winNote();
+    S.done=true;record('won');winNote();setTimeout(()=>SND.win(),300);
     $('winLvl').textContent=LV[S.lvl].name+' puzzle';$('wT').textContent=fmt(S.t);$('wM').textContent=S.mis;$('wH').textContent=S.hints;
     setTimeout(()=>{$('winModal').hidden=false;modal=true},450);
   }
@@ -302,7 +456,7 @@ function render(){
     const v=S.val[i];let c=el.dataset.b;
     if(S.puz[i])c+=' g';
     if(v&&v!==S.sol[i])c+=' x';
-    if(i===sel)c+=' sel';else if(sv&&v===sv)c+=' s';else if(peers.has(i))c+=' p';
+    if(coach&&coach.i===i)c+=' tt';else if(coach&&coach.unit&&coach.kind==='hidden'&&coach.unit.includes(i))c+=' tu';else if(i===sel)c+=' sel';else if(sv&&v===sv)c+=' s';else if(peers.has(i))c+=' p';
     if(el.className!==c)el.className=c;
     let h='';
     if(v)h=`<span class="d">${v}</span>`;
@@ -508,7 +662,7 @@ function setPaused(p){if(S.done)p=false;paused=p;render()}
 function openNew(){modal=true;$('newModal').hidden=false;$('restartBtn').hidden=!S}
 function closeModals(){modal=false;$('newModal').hidden=true;$('winModal').hidden=true}
 
-board.addEventListener('pointerdown',e=>{const c=e.target.closest('.c');if(c&&!paused){sel=+c.dataset.i;render()}});
+board.addEventListener('pointerdown',e=>{const c=e.target.closest('.c');if(c&&!paused){sel=+c.dataset.i;if(coach&&coach.i!==sel)closeCoach();render()}});
 pad.addEventListener('click',e=>{const k=e.target.closest('.k');if(k)input(+k.dataset.d)});
 $('undoBtn').addEventListener('click',undo);
 $('eraseBtn').addEventListener('click',erase);
@@ -542,10 +696,41 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)save()});
 setInterval(()=>{if(S&&!S.done&&!paused&&!modal&&!document.hidden){S.t++;$('time').textContent=fmt(S.t);if(S.t%5===0)save()}},1000);
 
+/* ---------- sound settings ---------- */
+function setSnd(){const on=!SO.mute;$('sndBtn').innerHTML=on?'<svg class="i" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>':'<svg class="i" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>';$('sndBtn').setAttribute('aria-label',on?'Mute sound':'Turn sound on')}
+function drawSnd(){
+  $('sfxSet').innerHTML=[['1','On'],['0','Off']].map(([v,n])=>`<button data-sfx="${v}" aria-pressed="${(SO.sfx!==false)===(v==='1')}">${n}</button>`).join('');
+  $('musSet').innerHTML=[['1','On'],['0','Off']].map(([v,n])=>`<button data-mus="${v}" aria-pressed="${(SO.music!==false)===(v==='1')}">${n}</button>`).join('');
+  $('musVol').value=SO.vol==null?.5:SO.vol;
+}
+$('sfxSet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SO.sfx=b.dataset.sfx==='1';if(SO.sfx)SO.mute=false;saveSO();drawSnd();setSnd();SND.music();SND.tick()});
+$('musSet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SO.music=b.dataset.mus==='1';if(SO.music)SO.mute=false;saveSO();drawSnd();setSnd();SND.init();SND.music()});
+$('musVol').addEventListener('input',e=>{SO.vol=+e.target.value;saveSO();SND.music()});
+$('sndBtn').addEventListener('click',()=>{SO.mute=!SO.mute;saveSO();setSnd();SND.init();SND.music();if(!SO.mute)SND.tick()});
+$('newBtn').addEventListener('click',drawSnd);
+setSnd();
+/* ---------- tutorial ---------- */
+const mg=(n,cells)=>`<div class="mg" style="--n:${n}">${cells.map(([t,c])=>`<i class="${c||''}">${t}</i>`).join('')}</div>`;
+const TUT=[
+  ['The goal','Fill the grid so every row, every column and every 3×3 box has the numbers 1 to 9 exactly once.',()=>mg(3,[1,2,3,4,5,6,7,8,9].map(d=>[d,d>6?'u':'']))+'<span class="tlab">One 3×3 box: each number once</span>'],
+  ['Tap a square, then a number','Tap an empty square to select it, then tap a number on the pad. The pad also shows how many of each number are still to place.',()=>mg(5,[['5'],['3'],['','s'],['7'],['1']])+'<span class="tlab">Selected square, then tap a number</span>'],
+  ['Use what is already there','Look at what a row, column or box is missing. This row has every number except 5, so the empty square must be 5.',()=>mg(9,[['1'],['2'],['3'],['4'],['5','q'],['6'],['7'],['8'],['9']])],
+  ['Notes for tricky squares','Turn on Notes to pencil small candidate numbers into a square. When you place a number, matching notes nearby are removed for you.',()=>mg(3,[['1 2 3','nt'],['8'],['','nt'],['','nt'],['4'],['2 5','nt'],['7'],['','nt'],['9']])],
+  ['Mistakes, undo and the coach','A wrong number turns red and counts as a mistake. Undo takes moves back. Stuck? Tap Hint: the coach outlines the next square and explains why its number fits.',()=>mg(3,[['6','u'],['9'],['4','q'],['1'],['3','u'],['8'],['2'],['5'],['7']])+'<span class="tlab">Hint: “this square can only be 4”</span>']
+];
+let ti=0;
+function openTut(){ti=0;drawTut();$('tut').hidden=false;modal=true}
+function drawTut(){const t=TUT[ti];$('tTitle').textContent=t[0];$('tText').textContent=t[1];$('tArt').innerHTML=t[2]();$('tDots').innerHTML=TUT.map((_,i)=>`<i class="${i===ti?'on':''}"></i>`).join('');$('tBack').textContent=ti?'Back':'Close';$('tNext').textContent=ti===TUT.length-1?'Play':'Next'}
+function closeTut(){$('tut').hidden=true;modal=false;try{localStorage.setItem('sudoku-tut-v1','1')}catch(e){}}
+$('tBack').addEventListener('click',()=>{if(ti){ti--;drawTut()}else closeTut()});
+$('tNext').addEventListener('click',()=>{if(ti<TUT.length-1){ti++;drawTut()}else closeTut()});
+$('tutBtn').addEventListener('click',()=>{$('newModal').hidden=true;openTut()});
+
 S=load();
 if(S&&!S.id){S.id=gid();save()}
 if(S){const f=S.val.findIndex((v,i)=>v!==S.sol[i]);sel=f<0?40:f;render();if(S.done)openNew()}
 else newGame('medium');
+try{if(!localStorage.getItem('sudoku-tut-v1'))openTut()}catch(e){}
 }
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}))</script>
