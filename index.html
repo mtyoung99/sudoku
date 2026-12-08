@@ -27,6 +27,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 main{max-width:520px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:12px}
+.newb,.stats>span,.tool,.k,h1{white-space:nowrap}
+.newb,.acts{flex:none}
+.stats{flex-wrap:wrap;gap:2px 14px}
+.top.tight .lg{display:none}
+.top.tight h1{font-size:26px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head><body>
@@ -46,7 +51,7 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.5px
 </style>
 <header class="top"><h1>Sudoku</h1>
 <div class="acts"><button class="iconb" id="statsBtn" aria-label="Your results"><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16v-5"/><path d="M11 16V6"/><path d="M16 16v-8"/><path d="M21 16v-3"/></svg></button>
-<button class="newb" id="newBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New game</button></div></header>
+<button class="newb" id="newBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New<span class="lg">game</span></button></div></header>
 <div class="stats"><span>Level <b id="lvl">Medium</b></span><span>Mistakes <b id="mis">0</b></span>
 <span class="timer"><b id="time">0:00</b><button class="pause" id="pauseBtn" aria-label="Pause"><svg class="i" viewBox="0 0 24 24" id="pauseIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></span></div>
 
@@ -125,6 +130,8 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.5px
 <div class="levels"><button class="primary" id="againBtn">Play again</button><button id="winStatsBtn" style="justify-content:center">See your results</button></div>
 </div></div>
 </main>
+<script>{const fit=()=>{const h=document.querySelector('.top');if(!h)return;h.classList.remove('tight');const need=[...h.children].reduce((a,c)=>a+c.scrollWidth,0)+12;if(need>h.clientWidth)h.classList.add('tight')};addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);fit()}</script>
+
 
 <style>
 .wnote{margin-top:14px!important;color:var(--ink)!important;font-weight:500}
@@ -541,5 +548,5 @@ if(S){const f=S.val.findIndex((v,i)=>v!==S.sol[i]);sel=f<0?40:f;render();if(S.do
 else newGame('medium');
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}))</script>
 </body></html>

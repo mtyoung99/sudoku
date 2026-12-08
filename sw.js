@@ -1,5 +1,7 @@
-// Offline support: serve from cache first, refresh the cache in the background.
-const CACHE = 'sudoku-v1';
+// Offline support. Pages load fresh from the network when online (so updates show
+// on the first open) and fall back to the saved copy offline. Other files are served
+// from the saved copy and refreshed in the background.
+const CACHE = 'sudoku-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -11,6 +13,12 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (req.mode === 'navigate') {
+    e.respondWith(caches.open(CACHE).then(c =>
+      fetch(req, {cache: 'no-store'}).then(r => { if (r.ok) { c.put('./', r.clone()); } return r; })
+        .catch(() => c.match('./').then(h => h || c.match('index.html')))));
+    return;
+  }
   const ok = url.origin === location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!ok) return;
   e.respondWith(caches.open(CACHE).then(async c => {
