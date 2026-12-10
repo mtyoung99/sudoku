@@ -776,6 +776,7 @@ function applyLook(){
   d.style.colorScheme={midnight:'dark',chalk:'dark',classic:''}[LOOK.look]??'light';
   const bg=LOOK.look==='classic'?null:getComputedStyle(d).getPropertyValue('--bg').trim();
   document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=bg||metaBg[m.media]);
+  try{if(window.SudokuApp){const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g);if(m)SudokuApp.setBackground(+m[0],+m[1],+m[2])}}catch(e){}
 }
 function saveLook(){try{localStorage.setItem(LKEY,JSON.stringify(LOOK))}catch(e){}}
 const PVC=[[5,'g'],[3,''],[0,'s'],[8,'g p'],[1,'x'],[0,'p'],[7,'g'],[2,''],[9,'g']];
@@ -796,6 +797,7 @@ $('styleDone').addEventListener('click',closeStyle);
 $('styleModal').addEventListener('click',e=>{if(e.target.id==='styleModal')closeStyle()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('styleModal').hidden)closeStyle()});
 applyLook();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyLook)}catch(e){}
 /* ---------- tutorial ---------- */
 const mg=(n,cells)=>`<div class="mg" style="--n:${n}">${cells.map(([t,c])=>`<i class="${c||''}">${t}</i>`).join('')}</div>`;
 const TUT=[
@@ -812,6 +814,16 @@ function closeTut(){$('tut').hidden=true;modal=false;try{localStorage.setItem('s
 $('tBack').addEventListener('click',()=>{if(ti){ti--;drawTut()}else closeTut()});
 $('tNext').addEventListener('click',()=>{if(ti<TUT.length-1){ti++;drawTut()}else closeTut()});
 $('tutBtn').addEventListener('click',()=>{$('newModal').hidden=true;openTut()});
+
+/* ---------- Android app: back button closes the open screen; leaving the app saves ---------- */
+window.__back=()=>{
+  if(!$('styleModal').hidden){closeStyle();return true}
+  if(!$('tut').hidden){closeTut();return true}
+  if(!$('statsView').hidden){closeStats();return true}
+  if(!$('newModal').hidden||!$('winModal').hidden){closeModals();return true}
+  return false;
+};
+window.__pause=()=>{if(S)save()};
 
 S=load();
 if(S&&!S.id){S.id=gid();save()}
