@@ -773,6 +773,7 @@ function applyLook(){
   if(!LOOKS[LOOK.look])LOOK.look='classic';if(!FONTS[LOOK.font])LOOK.font='modern';if(!SIZES[LOOK.size])LOOK.size='m';
   const d=document.documentElement;d.dataset.look=LOOK.look;d.dataset.font=LOOK.font;d.dataset.size=LOOK.size;
   pad.classList.toggle('nocount',!LOOK.count);$('timerBox').classList.toggle('notime',!LOOK.timer);
+  d.style.colorScheme={midnight:'dark',chalk:'dark',classic:''}[LOOK.look]??'light';
   const bg=LOOK.look==='classic'?null:getComputedStyle(d).getPropertyValue('--bg').trim();
   document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=bg||metaBg[m.media]);
 }
