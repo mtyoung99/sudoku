@@ -1,0 +1,9 @@
+<resources>
+    <color name="ic_bg">#2563EB</color>
+    <color name="paper">#EEF1F6</color>
+    <style name="Theme.Sudoku" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:colorPrimary">@color/ic_bg</item>
+        <item name="android:colorAccent">@color/ic_bg</item>
+    </style>
+</resources>

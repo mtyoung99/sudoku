@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sudoku</title>
-<meta name="claude:search" content="A Sudoku puzzle game built for phones. Players pick a difficulty, tap a cell and then a number to fill the 9×9 grid, with pencil notes, undo, coaching hints that explain the next step, a tutorial, sound effects and calm piano music, a timer and a mistake counter. A results screen tracks solved games, win rate, best and average times per level, streaks, a solve-time chart and game history. Clean puzzle-book look with a pencil-blue accent and a dark mode. Also known as number place, a logic number puzzle.">
+<meta name="claude:search" content="A Sudoku puzzle game built for phones. Players pick a difficulty, tap a cell and then a number to fill the 9×9 grid, with pencil notes, undo, coaching hints that explain the next step, a tutorial, sound effects and calm piano music, a timer and a mistake counter. A results screen tracks solved games, win rate, best and average times per level, streaks, a solve-time chart and game history. Clean puzzle-book look with a pencil-blue accent and a dark mode, plus a Style screen with colour themes (Newsprint, Sage, Lilac, Midnight, Chalkboard, High contrast), number fonts (Modern, Book, Pencil handwriting, Bold), number sizes and helper highlights that can be switched off. Also known as number place, a logic number puzzle.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f131a" media="(prefers-color-scheme: dark)">
@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, tactile, focused: a puzzle to play on the couch
    IDEA: a printed puzzle-book page with a fresh pencil beside it
@@ -20,6 +20,20 @@
    LAYOUT: one thumb-reachable column: stats, board, tools, number pad */
 :root{color-scheme:light dark;--bg:light-dark(#eef1f6,#0f131a);--card:light-dark(#fff,#1a2029);--ink:light-dark(#18202c,#e7ebf2);--mute:light-dark(#647083,#8f9aab);--line:light-dark(#d3d9e3,#313a48);--thick:light-dark(#18202c,#a9b4c4);--acc:light-dark(#2563eb,#7ea6ff);--onacc:light-dark(#fff,#0f131a);--sel:light-dark(#c3d5ff,#2d4778);--peer:light-dark(#e9eff9,#212a37);--same:light-dark(#a6c1ff,#3a5a92);--bad:light-dark(#d93036,#ff6b70);--badbg:light-dark(#fde4e4,#45202a);--btn:light-dark(#e2e7ef,#242c38)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--fg:Outfit,system-ui,sans-serif;--fu:var(--fg);--wg:600;--wu:500;--ns:1;--nf:1}
+:root,[data-look=classic]{--tu:light-dark(#fff0c4,#4a4120);--tt:light-dark(#ffe28a,#6b5a1e);--bar:light-dark(#a9c1f6,#3f5f99)}
+[data-look=classic]{color-scheme:light dark;--bg:light-dark(#eef1f6,#0f131a);--card:light-dark(#fff,#1a2029);--ink:light-dark(#18202c,#e7ebf2);--mute:light-dark(#647083,#8f9aab);--line:light-dark(#d3d9e3,#313a48);--thick:light-dark(#18202c,#a9b4c4);--acc:light-dark(#2563eb,#7ea6ff);--onacc:light-dark(#fff,#0f131a);--sel:light-dark(#c3d5ff,#2d4778);--peer:light-dark(#e9eff9,#212a37);--same:light-dark(#a6c1ff,#3a5a92);--bad:light-dark(#d93036,#ff6b70);--badbg:light-dark(#fde4e4,#45202a);--btn:light-dark(#e2e7ef,#242c38)}
+[data-look=news]{color-scheme:light;--bg:#ebe3d2;--card:#fbf7ee;--ink:#2a2218;--mute:#76694f;--line:#dccfb5;--thick:#3a3020;--acc:#1d5f86;--onacc:#fff;--sel:#f2d98c;--peer:#f3ebd9;--same:#e7c96a;--bad:#c62828;--badbg:#f7d8d0;--btn:#e1d6bf;--tu:#fbe8b0;--tt:#f5cf63;--bar:#c9b58c}
+[data-look=sage]{color-scheme:light;--bg:#e3ede6;--card:#fbfdfb;--ink:#1c2a21;--mute:#5d7064;--line:#cddbd1;--thick:#23382a;--acc:#2a7a4b;--onacc:#fff;--sel:#bfe3c9;--peer:#e9f3ec;--same:#9fd2ae;--bad:#cf3434;--badbg:#fbe1e1;--btn:#d6e4da;--tu:#fbf0c4;--tt:#f6dc7c;--bar:#a6cdb3}
+[data-look=lilac]{color-scheme:light;--bg:#ece8f5;--card:#fff;--ink:#241e35;--mute:#6b6383;--line:#dcd5ea;--thick:#2a2240;--acc:#6741c8;--onacc:#fff;--sel:#d6c8fa;--peer:#f1edfa;--same:#bfacf3;--bad:#d1304a;--badbg:#fbe0e5;--btn:#e1dbef;--tu:#fbefc6;--tt:#f6da7d;--bar:#c4b4ef}
+[data-look=midnight]{color-scheme:dark;--bg:#0a1322;--card:#111c31;--ink:#e6edf8;--mute:#8696b1;--line:#24324a;--thick:#8ea3c4;--acc:#ffc75e;--onacc:#1a1400;--sel:#4a3d12;--peer:#17243b;--same:#5d4b14;--bad:#ff6b70;--badbg:#4a1f2a;--btn:#1a2943;--tu:#2c3a24;--tt:#3f6b3a;--bar:#8a7033}
+[data-look=chalk]{color-scheme:dark;--bg:#141d19;--card:#1d2a24;--ink:#f1f5f1;--mute:#93a69b;--line:#34463d;--thick:#b9cabf;--acc:#8fd3ff;--onacc:#0b1a22;--sel:#2c5246;--peer:#24342d;--same:#356456;--bad:#ff7b7b;--badbg:#4b2526;--btn:#26362f;--tu:#4a4120;--tt:#6b5a1e;--bar:#4f7f97}
+[data-look=contrast]{color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--mute:#2b2b2b;--line:#6b6b6b;--thick:#000;--acc:#0033cc;--onacc:#fff;--sel:#ffe14d;--peer:#e4e4e4;--same:#a9c7ff;--bad:#c00000;--badbg:#ffd2d2;--btn:#e2e2e2;--tu:#fff0a8;--tt:#ffd400;--bar:#7f9be6}
+[data-look=contrast] .board,[data-look=contrast] .veil{border-width:3.5px}[data-look=contrast] .c.br{border-right-width:3.5px}[data-look=contrast] .c.bb{border-bottom-width:3.5px}
+:root[data-font=book],[data-font=book]{--fg:Georgia,'Noto Serif','Times New Roman',serif;--fu:var(--fg);--wg:700;--wu:400}
+:root[data-font=pencil],[data-font=pencil]{--fu:'Patrick Hand','Comic Sans MS',cursive;--wu:400;--nf:1.12}
+:root[data-font=bold],[data-font=bold]{--wg:800;--wu:700}
+:root[data-size=l]{--ns:1.14}:root[data-size=xl]{--ns:1.28}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Outfit,system-ui,sans-serif;overflow-x:clip;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -32,6 +46,7 @@ main{max-width:520px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) ma
 .stats{flex-wrap:wrap;gap:2px 14px}
 .top.tight .lg{display:none}
 .top.tight h1{font-size:26px}
+.top.tighter h1{font-size:21px}.top.tighter .acts{gap:5px}.top.tighter .newb{padding:0 12px 0 9px;gap:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head><body>
@@ -53,21 +68,21 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.5px
 <div class="acts"><button class="iconb" id="sndBtn" aria-label="Mute sound"></button><button class="iconb" id="statsBtn" aria-label="Your results"><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16v-5"/><path d="M11 16V6"/><path d="M16 16v-8"/><path d="M21 16v-3"/></svg></button>
 <button class="newb" id="newBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New<span class="lg">game</span></button></div></header>
 <div class="stats"><span>Level <b id="lvl">Medium</b></span><span>Mistakes <b id="mis">0</b></span>
-<span class="timer"><b id="time">0:00</b><button class="pause" id="pauseBtn" aria-label="Pause"><svg class="i" viewBox="0 0 24 24" id="pauseIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></span></div>
+<span class="timer" id="timerBox"><b id="time">0:00</b><button class="pause" id="pauseBtn" aria-label="Pause"><svg class="i" viewBox="0 0 24 24" id="pauseIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></span></div>
 
 <style>
 .wrap{position:relative;container-type:inline-size}
 .board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));background:var(--card);border:2.5px solid var(--thick);border-radius:10px;overflow:hidden;box-shadow:0 14px 30px -16px rgb(20 30 50/.4)}
-.c{position:relative;display:grid;place-items:center;aspect-ratio:1;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:6.6cqi;font-weight:500;color:var(--acc);line-height:1;cursor:pointer}
+.c{position:relative;display:grid;place-items:center;aspect-ratio:1;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--fu);font-size:calc(6.6cqi*var(--ns)*var(--nf));font-weight:var(--wu);color:var(--acc);line-height:1;cursor:pointer}
 .c.br{border-right:2.5px solid var(--thick)}.c.bb{border-bottom:2.5px solid var(--thick)}
 .c:nth-child(9n){border-right:0}.c:nth-child(n+73){border-bottom:0}
-.c.g{color:var(--ink);font-weight:600}
+.c.g{color:var(--ink);font-family:var(--fg);font-size:calc(6.6cqi*var(--ns));font-weight:var(--wg)}
 .c.p{background:var(--peer)}.c.s{background:var(--same)}
 .c.x{color:var(--bad);background:var(--badbg)}
 .c.sel{background:var(--sel)}
 .d{animation:pop .18s ease-out}
 @keyframes pop{from{transform:scale(.55);opacity:.3}}
-.n{position:absolute;inset:1px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);place-items:center;font-size:2.6cqi;font-weight:500;color:var(--mute);font-style:normal}
+.n{position:absolute;inset:1px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);place-items:center;font-family:var(--fu);font-size:calc(2.6cqi*min(var(--ns),1.12)*var(--nf));font-weight:500;color:var(--mute);font-style:normal}
 .n i{font-style:normal}.n i.h{color:var(--acc);font-weight:700}
 .veil{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;background:var(--card);border:2.5px solid var(--thick);border-radius:10px;font-size:20px;font-weight:600;text-align:center}
 .veil[hidden]{display:none}
@@ -79,19 +94,21 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.5px
 </div>
 
 <style>
-.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;border-radius:14px;font-size:13px;color:var(--mute)}
 .tool svg{width:26px;height:26px;color:var(--ink)}
 .tool.on{background:var(--sel);color:var(--ink)}
 .tool:active{background:var(--btn)}
 .pad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
-.k{display:flex;flex-direction:column;align-items:center;justify-content:center;height:66px;border-radius:12px;background:var(--btn);font-size:30px;font-weight:500;color:var(--acc);line-height:1}
-.k small{font-size:12px;color:var(--mute);margin-top:4px;font-weight:400}
+.k{display:flex;flex-direction:column;align-items:center;justify-content:center;height:66px;border-radius:12px;background:var(--btn);font-family:var(--fu);font-size:calc(30px*var(--nf));font-weight:var(--wu);color:var(--acc);line-height:1}
+.k small{font-family:Outfit,system-ui,sans-serif;font-size:12px;color:var(--mute);margin-top:4px;font-weight:400}
+.nocount .k small{display:none}
+.notime #time{display:none}
 .k:active{background:var(--sel)}
 .k.done{visibility:hidden}
 .nmode .k{color:var(--mute)}
 .hint{font-size:13px;color:var(--mute);text-align:center;margin:2px 0 0}
-@media(min-width:480px){.k{height:72px;font-size:32px}}
+@media(min-width:480px){.k{height:72px;font-size:calc(32px*var(--nf))}}
 </style>
 <style>
 .cbar{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 10px 24px -14px rgb(20 30 50/.4);font-size:15px;line-height:1.45}
@@ -100,15 +117,16 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.5px
 .cbar .row2{display:flex;gap:8px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
 .cbar button{height:42px;padding:0 18px;border-radius:21px;background:var(--btn);font-weight:600}
 .cbar button.pri{background:var(--acc);color:var(--onacc)}
-.c.tu{background:light-dark(#fff0c4,#4a4120)}
-.c.tt{box-shadow:inset 0 0 0 3px var(--acc);background:light-dark(#ffe28a,#6b5a1e)}
+.c.tu{background:var(--tu)}
+.c.tt{box-shadow:inset 0 0 0 3px var(--acc);background:var(--tt)}
 </style>
 <div class="cbar" id="cbar" hidden aria-live="polite"></div>
 <div class="tools">
 <button class="tool" id="undoBtn"><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button>
 <button class="tool" id="eraseBtn"><svg class="i" viewBox="0 0 24 24"><path d="m7 21-4.3-4.3a1 1 0 0 1 0-1.4l10-10a1 1 0 0 1 1.4 0l5.6 5.6a1 1 0 0 1 0 1.4L11 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>Erase</button>
-<button class="tool" id="notesBtn" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span id="notesLbl">Notes off</span></button>
+<button class="tool" id="notesBtn" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span id="notesLbl">Notes</span></button>
 <button class="tool" id="hintBtn"><svg class="i" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Hint</button>
+<button class="tool" id="styleBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4.5 4H15a2 2 0 0 0-1.4 3.4c.6.7.2 2.6-1.6 2.6Z"/><circle cx="7.5" cy="11" r="1.3"/><circle cx="10.5" cy="6.8" r="1.3"/><circle cx="15.5" cy="7.5" r="1.3"/></svg>Style</button>
 </div>
 <div class="pad" id="pad"></div>
 <p class="hint">Stuck? Tap Hint and the coach explains the next step. Your game saves as you play.</p>
@@ -131,7 +149,6 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.5px
 <div class="modal" id="newModal" hidden><div class="sheet" id="newSheet">
 <h2>New game</h2><p>Pick a difficulty</p>
 <div class="levels" id="levels"></div>
-<div class="snd"><div class="sl">Sound effects</div><div class="chips2" id="sfxSet"></div><div class="sl">Background music</div><div class="chips2" id="musSet"></div><div class="vol"><span>Music volume</span><input type="range" id="musVol" min="0" max="1" step="0.05" aria-label="Music volume"></div></div>
 <button class="ghost" id="tutBtn">How to play</button>
 <button class="ghost" id="restartBtn">Restart this puzzle</button>
 <button class="ghost" id="cancelBtn">Cancel</button>
@@ -150,12 +167,49 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.5px
 .tart{min-height:170px;border-radius:16px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;margin:12px 0 6px}
 .mg{display:grid;grid-template-columns:repeat(var(--n),34px);border:2px solid var(--thick);border-radius:6px;overflow:hidden;background:var(--card)}
 .mg i{width:34px;height:34px;display:grid;place-items:center;font-style:normal;font-size:18px;font-weight:600;border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink)}
-.mg i.u{color:var(--acc)}.mg i.s{background:var(--sel)}.mg i.q{background:light-dark(#ffe28a,#6b5a1e);color:var(--acc)}
+.mg i.u{color:var(--acc)}.mg i.s{background:var(--sel)}.mg i.q{background:var(--tt);color:var(--acc)}
 .mg i.nt{font-size:9px;font-weight:500;color:var(--mute);line-height:1.05;text-align:center;white-space:pre}
 .tlab{font-size:13px;color:var(--mute)}
 .dots{display:flex;gap:6px;justify-content:center;margin:10px 0}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}
 .tnav{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tnav button{height:48px;border-radius:14px;font-weight:600;background:var(--btn)}.tnav .b2{background:var(--acc);color:var(--onacc)}
 </style>
+<style>
+#styleModal .sheet{max-height:100%;overflow-y:auto;text-align:left;padding-top:20px}
+#styleModal h2{text-align:center}
+.thg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.th{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:16px;background:var(--btn);border:2.5px solid transparent}
+.th[aria-pressed=true]{border-color:var(--acc)}
+.th b{font-size:15px;font-weight:600;text-align:center;line-height:1.15}
+.pvb{display:grid;grid-template-columns:repeat(3,26px);background:var(--card);border:2px solid var(--thick);border-radius:6px;overflow:hidden;padding:0}
+.pvb i{width:26px;height:26px;display:grid;place-items:center;font-style:normal;font-size:17px;line-height:1;border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--acc);font-family:var(--fu);font-weight:var(--wu)}
+.pvb i:nth-child(3n){border-right:0}.pvb i:nth-child(n+7){border-bottom:0}
+.pvb i.g{color:var(--ink);font-family:var(--fg);font-weight:var(--wg)}.pvb i.s{background:var(--sel)}.pvb i.p{background:var(--peer)}.pvb i.x{color:var(--bad);background:var(--badbg)}
+.chips3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.chips3.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips3 button{min-height:48px;padding:4px 6px;border-radius:14px;background:var(--btn);font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px;border:2.5px solid transparent;line-height:1.1;text-align:center}
+.chips3 button[aria-pressed=true]{border-color:var(--acc)}
+.chips3.three button{flex-direction:column;gap:2px;min-height:64px;padding:4px 1px;font-size:14px}
+.chips3 button em{font-style:normal;font-size:22px;color:var(--acc);font-family:var(--fu);font-weight:var(--wu)}
+.chips3 button em.g{color:var(--ink);font-family:var(--fg);font-weight:var(--wg)}
+.orow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:15px}
+.sw{flex:none;width:52px;height:30px;border-radius:15px;background:var(--line);position:relative}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:transform .15s}
+.sw[aria-checked=true]{background:var(--acc)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+#styleModal .levels{margin-top:16px}
+</style>
+<div class="modal" id="styleModal" hidden><div class="sheet" role="dialog" aria-label="Style and sound">
+<h2>Style</h2>
+<div class="sl">Colours</div><div class="thg" id="lookGrid"></div>
+<div class="sl">Numbers</div><div class="chips3" id="fontSet"></div>
+<div class="sl">Number size</div><div class="chips3 three" id="sizeSet"></div>
+<div class="sl">Helpers</div>
+<div class="orow">Shade row, column, box<button class="sw" role="switch" data-o="peer" aria-label="Highlight row, column and box"></button></div>
+<div class="orow">Shade same numbers<button class="sw" role="switch" data-o="same" aria-label="Highlight matching numbers"></button></div>
+<div class="orow">Count left on keypad<button class="sw" role="switch" data-o="count" aria-label="Numbers left on the keypad"></button></div>
+<div class="orow">Show timer<button class="sw" role="switch" data-o="timer" aria-label="Show the timer"></button></div>
+<div class="snd"><div class="sl">Sound effects</div><div class="chips2" id="sfxSet"></div><div class="sl">Background music</div><div class="chips2" id="musSet"></div><div class="vol"><span>Music volume</span><input type="range" id="musVol" min="0" max="1" step="0.05" aria-label="Music volume"></div></div>
+<div class="levels"><button class="primary" id="styleDone">Done</button></div>
+</div></div>
 <div class="modal" id="tut" hidden><div class="sheet" role="dialog" aria-labelledby="tTitle">
 <p style="font-size:13px;font-weight:600">HOW TO PLAY</p>
 <div class="tart" id="tArt"></div>
@@ -164,7 +218,7 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.5px
 <div class="tnav"><button id="tBack">Close</button><button class="b2" id="tNext">Next</button></div>
 </div></div>
 </main>
-<script>{const fit=()=>{const h=document.querySelector('.top');if(!h)return;h.classList.remove('tight');const need=[...h.children].reduce((a,c)=>a+c.scrollWidth,0)+12;if(need>h.clientWidth)h.classList.add('tight')};addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);fit()}</script>
+<script>{const fit=()=>{const h=document.querySelector('.top');if(!h)return;h.classList.remove('tight','tighter');const need=()=>[...h.children].reduce((a,c)=>a+c.scrollWidth,0)+12;if(need()>h.clientWidth)h.classList.add('tight');if(need()>h.clientWidth)h.classList.add('tighter')};addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);fit()}</script>
 
 
 <style>
@@ -188,7 +242,7 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.5px
 .card h3{font-size:17px;margin:0 0 10px;font-weight:600}
 .chart{position:relative;height:170px;display:flex;align-items:flex-end;gap:2px;margin-top:22px;border-bottom:1px solid var(--line)}
 .col{flex:1;max-width:30px;height:100%;display:flex;align-items:flex-end;border-radius:4px 4px 0 0}
-.col i{display:block;width:100%;border-radius:4px 4px 0 0;background:light-dark(#a9c1f6,#3f5f99)}
+.col i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--bar)}
 .col.pb i{background:var(--acc)}
 .col.on{outline:2px solid var(--ink);outline-offset:1px}
 .avg{position:absolute;left:0;right:0;border-top:1.5px dashed var(--mute);pointer-events:none}
@@ -232,6 +286,7 @@ textarea.csv{width:100%;height:120px;font:13px/1.4 ui-monospace,monospace;border
 const $=id=>document.getElementById(id);
 let SO={sfx:true,music:true,vol:.5,mute:false};try{Object.assign(SO,JSON.parse(localStorage.getItem('sudoku-sound-v1'))||{})}catch(e){}
 const saveSO=()=>{try{localStorage.setItem('sudoku-sound-v1',JSON.stringify(SO))}catch(e){}};
+let LOOK={look:'classic',font:'modern',size:'m',peer:true,same:true,count:true,timer:true};try{Object.assign(LOOK,JSON.parse(localStorage.getItem('sudoku-look-v1'))||{})}catch(e){}
 const SND_STYLE='calm';
 /* ---------- sound: synthesized with Web Audio, no files. Needs a global SO = {sfx,music,vol,mute} and saveSO() ---------- */
 const SND=((STYLE)=>{
@@ -456,11 +511,11 @@ function render(){
     const v=S.val[i];let c=el.dataset.b;
     if(S.puz[i])c+=' g';
     if(v&&v!==S.sol[i])c+=' x';
-    if(coach&&coach.i===i)c+=' tt';else if(coach&&coach.unit&&coach.kind==='hidden'&&coach.unit.includes(i))c+=' tu';else if(i===sel)c+=' sel';else if(sv&&v===sv)c+=' s';else if(peers.has(i))c+=' p';
+    if(coach&&coach.i===i)c+=' tt';else if(coach&&coach.unit&&coach.kind==='hidden'&&coach.unit.includes(i))c+=' tu';else if(i===sel)c+=' sel';else if(LOOK.same&&sv&&v===sv)c+=' s';else if(LOOK.peer&&peers.has(i))c+=' p';
     if(el.className!==c)el.className=c;
     let h='';
     if(v)h=`<span class="d">${v}</span>`;
-    else if(S.notes[i])h='<span class="n">'+[1,2,3,4,5,6,7,8,9].map(d=>S.notes[i]>>d&1?`<i${d===sv?' class="h"':''}>${d}</i>`:'<i></i>').join('')+'</span>';
+    else if(S.notes[i])h='<span class="n">'+[1,2,3,4,5,6,7,8,9].map(d=>S.notes[i]>>d&1?`<i${LOOK.same&&d===sv?' class="h"':''}>${d}</i>`:'<i></i>').join('')+'</span>';
     if(el._h!==h){el.innerHTML=h;el._h=h}
     el.setAttribute('aria-label',`Row ${R(i)+1} column ${C(i)+1}${v?', '+v:', empty'}`);
   });
@@ -468,7 +523,7 @@ function render(){
   keys.forEach((k,j)=>{const left=9-cnt[j+1];k.classList.toggle('done',left<=0);k.lastChild.textContent=left});
   $('lvl').textContent=LV[S.lvl].name;$('mis').textContent=S.mis;$('time').textContent=fmt(S.t);
   $('notesBtn').classList.toggle('on',notesMode);$('notesBtn').setAttribute('aria-pressed',notesMode);
-  $('notesLbl').textContent=notesMode?'Notes on':'Notes off';pad.classList.toggle('nmode',notesMode);
+  pad.classList.toggle('nmode',notesMode);
   $('veil').hidden=!paused;
   $('pauseIcon').innerHTML=paused?'<path d="M7 4v16l13-8z"/>':'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
   $('pauseBtn').setAttribute('aria-label',paused?'Resume':'Pause');
@@ -707,8 +762,42 @@ $('sfxSet').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('musSet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SO.music=b.dataset.mus==='1';if(SO.music)SO.mute=false;saveSO();drawSnd();setSnd();SND.init();SND.music()});
 $('musVol').addEventListener('input',e=>{SO.vol=+e.target.value;saveSO();SND.music()});
 $('sndBtn').addEventListener('click',()=>{SO.mute=!SO.mute;saveSO();setSnd();SND.init();SND.music();if(!SO.mute)SND.tick()});
-$('newBtn').addEventListener('click',drawSnd);
 setSnd();
+/* ---------- style: colours, number font and size, helpers ---------- */
+const LOOKS={classic:'Classic',news:'Newsprint',sage:'Sage',lilac:'Lilac',midnight:'Midnight',chalk:'Chalkboard',contrast:'High contrast'};
+const FONTS={modern:'Modern',book:'Book',pencil:'Pencil',bold:'Bold'};
+const SIZES={m:['Normal','A'],l:['Large','A'],xl:['Huge','A']};
+const LKEY='sudoku-look-v1';
+const metaBg={};document.querySelectorAll('meta[name=theme-color]').forEach(m=>metaBg[m.media]=m.content);
+function applyLook(){
+  if(!LOOKS[LOOK.look])LOOK.look='classic';if(!FONTS[LOOK.font])LOOK.font='modern';if(!SIZES[LOOK.size])LOOK.size='m';
+  const d=document.documentElement;d.dataset.look=LOOK.look;d.dataset.font=LOOK.font;d.dataset.size=LOOK.size;
+  pad.classList.toggle('nocount',!LOOK.count);$('timerBox').classList.toggle('notime',!LOOK.timer);
+  d.style.colorScheme={midnight:'dark',chalk:'dark',classic:''}[LOOK.look]??'light';
+  const bg=LOOK.look==='classic'?null:getComputedStyle(d).getPropertyValue('--bg').trim();
+  document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=bg||metaBg[m.media]);
+  try{if(window.SudokuApp){const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g);if(m)SudokuApp.setBackground(+m[0],+m[1],+m[2])}}catch(e){}
+}
+function saveLook(){try{localStorage.setItem(LKEY,JSON.stringify(LOOK))}catch(e){}}
+const PVC=[[5,'g'],[3,''],[0,'s'],[8,'g p'],[1,'x'],[0,'p'],[7,'g'],[2,''],[9,'g']];
+function drawStyle(){
+  $('lookGrid').innerHTML=Object.entries(LOOKS).map(([k,n])=>`<button class="th" data-k="${k}" aria-pressed="${LOOK.look===k}"><span class="pvb" data-look="${k}">${PVC.map(([v,c])=>`<i class="${c}">${v||''}</i>`).join('')}</span><b>${n}</b></button>`).join('');
+  $('fontSet').innerHTML=Object.entries(FONTS).map(([k,n])=>`<button data-k="${k}" aria-pressed="${LOOK.font===k}" data-font="${k}"><em class="g">4</em><em>7</em>${n}</button>`).join('');
+  $('sizeSet').innerHTML=Object.entries(SIZES).map(([k,[n,a]],j)=>`<button data-k="${k}" aria-pressed="${LOOK.size===k}" aria-label="${n}"><em class="g" style="font-size:${15+j*4}px">${a}</em>${n}</button>`).join('');
+  document.querySelectorAll('#styleModal .sw').forEach(b=>b.setAttribute('aria-checked',!!LOOK[b.dataset.o]));
+  drawSnd();
+}
+function openStyle(){modal=true;drawStyle();$('styleModal').hidden=false}
+function closeStyle(){$('styleModal').hidden=true;modal=false}
+const pickOpt=(id,key)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LOOK[key]=b.dataset.k;saveLook();applyLook();drawStyle();render();SND.tick()});
+pickOpt('lookGrid','look');pickOpt('fontSet','font');pickOpt('sizeSet','size');
+document.querySelectorAll('#styleModal .sw').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.o;LOOK[k]=!LOOK[k];saveLook();applyLook();drawStyle();render();SND.tick()}));
+$('styleBtn').addEventListener('click',openStyle);
+$('styleDone').addEventListener('click',closeStyle);
+$('styleModal').addEventListener('click',e=>{if(e.target.id==='styleModal')closeStyle()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('styleModal').hidden)closeStyle()});
+applyLook();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyLook)}catch(e){}
 /* ---------- tutorial ---------- */
 const mg=(n,cells)=>`<div class="mg" style="--n:${n}">${cells.map(([t,c])=>`<i class="${c||''}">${t}</i>`).join('')}</div>`;
 const TUT=[
@@ -725,6 +814,16 @@ function closeTut(){$('tut').hidden=true;modal=false;try{localStorage.setItem('s
 $('tBack').addEventListener('click',()=>{if(ti){ti--;drawTut()}else closeTut()});
 $('tNext').addEventListener('click',()=>{if(ti<TUT.length-1){ti++;drawTut()}else closeTut()});
 $('tutBtn').addEventListener('click',()=>{$('newModal').hidden=true;openTut()});
+
+/* ---------- Android app: back button closes the open screen; leaving the app saves ---------- */
+window.__back=()=>{
+  if(!$('styleModal').hidden){closeStyle();return true}
+  if(!$('tut').hidden){closeTut();return true}
+  if(!$('statsView').hidden){closeStats();return true}
+  if(!$('newModal').hidden||!$('winModal').hidden){closeModals();return true}
+  return false;
+};
+window.__pause=()=>{if(S)save()};
 
 S=load();
 if(S&&!S.id){S.id=gid();save()}

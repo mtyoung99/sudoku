@@ -1,7 +1,7 @@
 // Offline support. Pages load fresh from the network when online (so updates show
 // on the first open; the time stamp skips GitHub's 10-minute server copy) and fall back to the saved copy offline. Other files are served
 // from the saved copy and refreshed in the background.
-const CACHE = 'sudoku-v3';
+const CACHE = 'sudoku-v4';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
